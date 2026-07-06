@@ -24,6 +24,7 @@ class TraderAgentTests(unittest.TestCase):
         proposal = TraderAgent().run("cycle", signals, snapshots, 100, portfolio=portfolio, prices={"BTC": 98.0})
         self.assertEqual(proposal.action, "sell")
         self.assertEqual(proposal.strategy, "exit_risk_reduction")
+        self.assertEqual(proposal.quote_amount_pln, 98.0)
 
     def test_quant_agent_uses_wider_threshold_for_real_crypto_data(self):
         snapshot = MarketSnapshot("BTC", 100.0, 95.0, 5.0, 1.0, 500.0, source="coinbase:BTC-USD", is_real_data=True)

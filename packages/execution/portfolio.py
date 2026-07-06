@@ -42,17 +42,17 @@ class PaperPortfolio:
         self.fees_paid_pln += fill.fee_pln
         if fill.side == "buy":
             total_cost_before = position.quantity * position.average_entry_pln
-            total_cost_after = total_cost_before + notional
+            total_cost_after = total_cost_before + notional + fill.fee_pln
             new_quantity = position.quantity + fill.quantity
             position.quantity = new_quantity
             position.average_entry_pln = total_cost_after / new_quantity if new_quantity > 0 else 0.0
-            self.cash_pln -= notional + fill.fee_pln + fill.slippage_pln
+            self.cash_pln -= notional + fill.fee_pln
         elif fill.side == "sell":
             sell_quantity = min(position.quantity, fill.quantity)
             realized = (fill.price_pln - position.average_entry_pln) * sell_quantity
             position.quantity -= sell_quantity
-            self.realized_pnl_pln += realized - fill.fee_pln - fill.slippage_pln
-            self.cash_pln += sell_quantity * fill.price_pln - fill.fee_pln - fill.slippage_pln
+            self.realized_pnl_pln += realized - fill.fee_pln
+            self.cash_pln += sell_quantity * fill.price_pln - fill.fee_pln
             if position.quantity <= 1e-12:
                 position.quantity = 0.0
                 position.average_entry_pln = 0.0

@@ -37,7 +37,7 @@ def calculate_run_metrics(agent_mode: str, cycles: list[dict[str, Any]], startin
     final_value = float(final_portfolio["total_value_pln"])
     total_return = final_value - starting_value_pln
     actions = [cycle["proposal"]["action"] for cycle in cycles]
-    decisions = [cycle["risk_decision"]["decision"] for cycle in cycles]
+    filled_actions = [cycle["proposal"]["action"] for cycle in cycles if cycle["execution_status"] == "filled"]
     final_positions = len(cycles[-1]["positions"]) if cycles else 0
     benchmarks = cycles[-1].get("benchmarks", {}) if cycles else {}
     benchmark_deltas = cycles[-1].get("benchmark_deltas", {}) if cycles else {}
@@ -53,11 +53,15 @@ def calculate_run_metrics(agent_mode: str, cycles: list[dict[str, Any]], startin
         total_return_pct=round((total_return / starting_value_pln) * 100, 4) if starting_value_pln else 0.0,
         max_drawdown_pln=round(float(final_portfolio["max_drawdown_pln"]), 2),
         trades=sum(1 for cycle in cycles if cycle["execution_status"] == "filled"),
-        buys=actions.count("buy"),
-        sells=actions.count("sell"),
+        buys=filled_actions.count("buy"),
+        sells=filled_actions.count("sell"),
         no_trades=actions.count("no_trade"),
-        risk_rejections=decisions.count("rejected"),
-        approved=decisions.count("approved"),
+        risk_rejections=sum(
+            1
+            for cycle in cycles
+            if cycle["risk_decision"]["decision"] == "rejected" and cycle["proposal"]["action"] != "no_trade"
+        ),
+        approved=sum(1 for cycle in cycles if cycle["risk_decision"]["decision"] == "approved"),
         fees_paid_pln=round(fees_paid_pln, 2),
         slippage_paid_pln=round(slippage_paid, 2),
         spread_cost_pln=round(spread_cost, 2),

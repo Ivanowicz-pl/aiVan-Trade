@@ -26,6 +26,8 @@ class RiskManager:
         self.allowlist = set(allowlist)
         self.allowed_strategies = set(allowed_strategies or [])
         self.orders_today = 0
+        self.current_day = datetime.now(timezone.utc).date()
+        self.day_start_value_pln: float | None = None
         self.kill_switch = False
         self.cycles_since_last_trade = profile.cooldown_cycles_after_trade + 1
 
@@ -58,7 +60,7 @@ class RiskManager:
             "max_drawdown",
         ]
         if proposal.action == TradeAction.NO_TRADE.value:
-            return RiskDecision(proposal.proposal_id, "rejected", "No trade proposal; execution not required.", checked)
+            return RiskDecision(proposal.proposal_id, "not_required", "No trade proposal; execution not required.", checked)
         if proposal.action not in {TradeAction.BUY.value, TradeAction.SELL.value}:
             return RiskDecision(proposal.proposal_id, "rejected", "Unsupported trade action.", checked)
         if self.allowed_strategies and proposal.strategy not in self.allowed_strategies:
@@ -81,13 +83,14 @@ class RiskManager:
             return RiskDecision(proposal.proposal_id, "rejected", "Confidence below min_confidence.", checked)
         if self._is_expired(proposal.valid_until):
             return RiskDecision(proposal.proposal_id, "rejected", "Trade proposal expired.", checked)
+        portfolio_snapshot = portfolio.snapshot(prices)
+        self._rollover_daily_limits(portfolio_snapshot.total_value_pln)
         if self.orders_today >= self.profile.max_orders_per_day:
             return RiskDecision(proposal.proposal_id, "rejected", "Daily order limit reached.", checked)
         if self.cycles_since_last_trade <= self.profile.cooldown_cycles_after_trade:
             return RiskDecision(proposal.proposal_id, "rejected", "Trade cooldown is active.", checked)
-        portfolio_snapshot = portfolio.snapshot(prices)
-        session_loss = portfolio.starting_cash_pln - portfolio_snapshot.total_value_pln
-        if session_loss >= self.profile.daily_loss_limit_pln:
+        daily_loss = (self.day_start_value_pln or portfolio_snapshot.total_value_pln) - portfolio_snapshot.total_value_pln
+        if daily_loss >= self.profile.daily_loss_limit_pln:
             return RiskDecision(proposal.proposal_id, "rejected", "Daily loss limit reached.", checked)
         if proposal.action == TradeAction.BUY.value and portfolio.exposure_pln(prices) + proposal.quote_amount_pln > self.profile.max_total_exposure_pln:
             return RiskDecision(proposal.proposal_id, "rejected", "Total exposure exceeds limit.", checked)
@@ -105,6 +108,17 @@ class RiskManager:
         self.orders_today += 1
         self.cycles_since_last_trade = 0
         return RiskDecision(proposal.proposal_id, "approved", "Proposal passed deterministic risk checks.", checked)
+
+    def _rollover_daily_limits(self, total_value_pln: float) -> None:
+        today = datetime.now(timezone.utc).date()
+        if self.day_start_value_pln is None:
+            self.current_day = today
+            self.day_start_value_pln = total_value_pln
+            return
+        if today != self.current_day:
+            self.current_day = today
+            self.orders_today = 0
+            self.day_start_value_pln = total_value_pln
 
     def _is_expired(self, valid_until: str) -> bool:
         try:

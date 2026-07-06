@@ -68,6 +68,29 @@ class PaperExecutorTests(unittest.TestCase):
         self.assertLessEqual(sell_fill.quantity, buy_fill.quantity)
         self.assertEqual(portfolio.positions["BTC"].quantity, 0.0)
 
+    def test_slippage_is_not_subtracted_twice_from_cash(self):
+        portfolio = PaperPortfolio.create(1000)
+        executor = PaperExecutor(portfolio)
+        proposal = TradeProposal(
+            cycle_id="cycle-buy",
+            asset="BTC",
+            action="buy",
+            quote_amount_pln=100,
+            strategy="momentum_volume_filter",
+            thesis="buy",
+            evidence=["test"],
+            uncertainties=[],
+            exit_rule="test",
+            confidence=0.7,
+            max_slippage_bps=50,
+            valid_until=(datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat(),
+        )
+        order = executor.build_order(proposal)
+        _, fill = executor.execute(order, 100, 20, 50)
+        notional = fill.quantity * fill.price_pln
+        self.assertAlmostEqual(portfolio.cash_pln, 1000 - notional - fill.fee_pln, places=8)
+        self.assertGreater(fill.slippage_pln, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,6 @@
 import unittest
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 from packages.domain.models import MarketSnapshot, TradeProposal
 from packages.domain.models import Fill
@@ -44,6 +45,10 @@ class RiskManagerTests(unittest.TestCase):
     def test_approves_valid_proposal(self):
         decision = self.risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100})
         self.assertEqual(decision.decision, "approved")
+
+    def test_no_trade_is_not_required_not_rejected(self):
+        decision = self.risk.evaluate(self.proposal(action="no_trade", asset=None, quote_amount_pln=0), None, self.portfolio, {"BTC": 100})
+        self.assertEqual(decision.decision, "not_required")
 
     def test_rejects_outside_allowlist(self):
         decision = self.risk.evaluate(self.proposal(asset="ETH"), self.snapshot, self.portfolio, {"BTC": 100})
@@ -118,6 +123,29 @@ class RiskManagerTests(unittest.TestCase):
         self.assertEqual(risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100}).decision, "rejected")
         risk.start_cycle()
         self.assertEqual(risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100}).decision, "approved")
+
+    def test_daily_order_limit_rolls_over_by_utc_date(self):
+        profile = RiskProfile(
+            max_position_pln=100,
+            daily_loss_limit_pln=50,
+            max_drawdown_pln=250,
+            max_orders_per_day=1,
+            max_total_exposure_pln=500,
+            max_spread_bps=80,
+            max_slippage_bps=50,
+            min_confidence=0.6,
+        )
+        risk = RiskManager(profile, ["BTC"])
+        first_day = datetime(2026, 7, 5, 12, tzinfo=timezone.utc)
+        second_day = datetime(2026, 7, 6, 12, tzinfo=timezone.utc)
+        with patch("packages.risk.manager.datetime") as fake_datetime:
+            fake_datetime.now.return_value = first_day
+            fake_datetime.fromisoformat.side_effect = datetime.fromisoformat
+            self.assertEqual(risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100}).decision, "approved")
+            self.assertEqual(risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100}).decision, "rejected")
+            fake_datetime.now.return_value = second_day
+            risk.start_cycle()
+            self.assertEqual(risk.evaluate(self.proposal(), self.snapshot, self.portfolio, {"BTC": 100}).decision, "approved")
 
 
 if __name__ == "__main__":

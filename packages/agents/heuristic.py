@@ -299,7 +299,7 @@ class TraderAgent:
                 cycle_id=cycle_id,
                 asset=asset,
                 action=TradeAction.SELL.value,
-                quote_amount_pln=round(min(max_position_pln, market_value), 2),
+                quote_amount_pln=round(market_value, 2),
                 strategy="exit_risk_reduction",
                 thesis=reason,
                 evidence=[f"pnl_pct={pnl_pct:.4f}", *(item for signal in asset_signals for item in signal.evidence)],
