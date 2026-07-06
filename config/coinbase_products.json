@@ -1,0 +1,24 @@
+{
+  "quote_currency": "USD",
+  "target_currency": "PLN",
+  "products": {
+    "BTC": "BTC-USD",
+    "ETH": "ETH-USD",
+    "SOL": "SOL-USD",
+    "XRP": "XRP-USD",
+    "ADA": "ADA-USD",
+    "DOGE": "DOGE-USD",
+    "AVAX": "AVAX-USD",
+    "DOT": "DOT-USD",
+    "LINK": "LINK-USD",
+    "LTC": "LTC-USD",
+    "BCH": "BCH-USD",
+    "ATOM": "ATOM-USD",
+    "UNI": "UNI-USD",
+    "ETC": "ETC-USD",
+    "XLM": "XLM-USD",
+    "APT": "APT-USD",
+    "ARB": "ARB-USD"
+  }
+}
+

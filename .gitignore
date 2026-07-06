@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.codex/
+.agents/
+output/
+.pytest_cache/
+.mypy_cache/
+data/*.jsonl
+data/*.db
+data/runtime/
+data/trader_intel/

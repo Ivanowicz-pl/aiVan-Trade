@@ -1,0 +1,57 @@
+{
+  "paper_safe": {
+    "max_position_pln": 500,
+    "daily_loss_limit_pln": 500,
+    "max_drawdown_pln": 1500,
+    "max_orders_per_day": 12,
+    "max_total_exposure_pln": 5000,
+    "max_spread_bps": 120,
+    "max_slippage_bps": 80,
+    "min_confidence": 0.55,
+    "cooldown_cycles_after_trade": 1
+  },
+  "paper_aggressive": {
+    "max_position_pln": 1000,
+    "daily_loss_limit_pln": 1000,
+    "max_drawdown_pln": 3000,
+    "max_orders_per_day": 24,
+    "max_total_exposure_pln": 8000,
+    "max_spread_bps": 180,
+    "max_slippage_bps": 120,
+    "min_confidence": 0.52,
+    "cooldown_cycles_after_trade": 0
+  },
+  "paper_high_risk": {
+    "max_position_pln": 950,
+    "daily_loss_limit_pln": 800,
+    "max_drawdown_pln": 900,
+    "max_orders_per_day": 48,
+    "max_total_exposure_pln": 1000,
+    "max_spread_bps": 250,
+    "max_slippage_bps": 80,
+    "min_confidence": 0.50,
+    "cooldown_cycles_after_trade": 0
+  },
+  "paper_high_risk_v2": {
+    "max_position_pln": 900,
+    "daily_loss_limit_pln": 700,
+    "max_drawdown_pln": 850,
+    "max_orders_per_day": 36,
+    "max_total_exposure_pln": 950,
+    "max_spread_bps": 180,
+    "max_slippage_bps": 35,
+    "min_confidence": 0.53,
+    "cooldown_cycles_after_trade": 0
+  },
+  "live_safe_future": {
+    "max_position_pln": 100,
+    "daily_loss_limit_pln": 50,
+    "max_drawdown_pln": 250,
+    "max_orders_per_day": 8,
+    "max_total_exposure_pln": 500,
+    "max_spread_bps": 80,
+    "max_slippage_bps": 50,
+    "min_confidence": 0.60,
+    "cooldown_cycles_after_trade": 4
+  }
+}

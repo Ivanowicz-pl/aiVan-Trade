@@ -1,0 +1,26 @@
+{
+  "vs_currency": "pln",
+  "assets": {
+    "BTC": "bitcoin",
+    "ETH": "ethereum",
+    "SOL": "solana",
+    "BNB": "binancecoin",
+    "XRP": "ripple",
+    "ADA": "cardano",
+    "DOGE": "dogecoin",
+    "AVAX": "avalanche-2",
+    "DOT": "polkadot",
+    "TRX": "tron",
+    "LINK": "chainlink",
+    "MATIC": "matic-network",
+    "LTC": "litecoin",
+    "BCH": "bitcoin-cash",
+    "ATOM": "cosmos",
+    "UNI": "uniswap",
+    "ETC": "ethereum-classic",
+    "XLM": "stellar",
+    "APT": "aptos",
+    "ARB": "arbitrum"
+  }
+}
+

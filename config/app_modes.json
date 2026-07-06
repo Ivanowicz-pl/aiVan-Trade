@@ -1,0 +1,6 @@
+{
+  "allowed_modes": ["backtest", "shadow", "paper"],
+  "default_mode": "paper",
+  "live_enabled": false
+}
+

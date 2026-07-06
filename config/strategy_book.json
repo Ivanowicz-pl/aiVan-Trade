@@ -1,0 +1,20 @@
+{
+  "version": "v0.1.0",
+  "allowed_strategies": [
+    "momentum_volume_filter",
+    "mean_reversion_volatility_filter",
+    "exit_risk_reduction",
+    "cash_preservation",
+    "no_trade"
+  ],
+  "forbidden_strategies": [
+    "martingale",
+    "unbounded_averaging_down",
+    "grid_trading",
+    "single_social_post_trade",
+    "margin",
+    "futures",
+    "options"
+  ]
+}
+

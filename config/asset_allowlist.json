@@ -1,0 +1,10 @@
+{
+  "version": "2026-07-v1",
+  "assets": [
+    "BTC", "ETH", "SOL", "BNB", "XRP",
+    "ADA", "DOGE", "AVAX", "DOT", "TRX",
+    "LINK", "MATIC", "LTC", "BCH", "ATOM",
+    "UNI", "ETC", "XLM", "APT", "ARB"
+  ]
+}
+

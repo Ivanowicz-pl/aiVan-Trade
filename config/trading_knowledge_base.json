@@ -1,0 +1,62 @@
+{
+  "version": "v0.1.0",
+  "policy": {
+    "allowed_content": [
+      "user-written notes",
+      "legally licensed excerpts",
+      "public domain texts",
+      "short citations within fair-use limits",
+      "agent-generated summaries of user-provided notes"
+    ],
+    "blocked_content": [
+      "full copyrighted books without permission",
+      "pirated PDFs",
+      "paywalled material copied into prompts",
+      "private course material without license"
+    ],
+    "use_in_trading": "advisory_only"
+  },
+  "principles": [
+    {
+      "name": "Preserve capital first",
+      "category": "risk",
+      "rule": "No signal is worth violating risk limits. No trade is a valid decision.",
+      "applies_to": ["Risk Manager", "Trader Agent"]
+    },
+    {
+      "name": "Trend plus confirmation",
+      "category": "market_structure",
+      "rule": "Prefer trades where momentum, volume and volatility regime align.",
+      "applies_to": ["Market Scout", "Quant Agent", "Trader Agent"]
+    },
+    {
+      "name": "Avoid hype-only entries",
+      "category": "sentiment",
+      "rule": "Social or news hype without price/volume confirmation should not open a position.",
+      "applies_to": ["Research Agent", "Trader Agent"]
+    },
+    {
+      "name": "Exit invalidated thesis",
+      "category": "trade_management",
+      "rule": "Exit or reduce when the original reason for the trade is invalidated by price action, research or risk limits.",
+      "applies_to": ["Trader Agent", "Risk Manager"]
+    },
+    {
+      "name": "Measure before promoting",
+      "category": "learning",
+      "rule": "A new signal gets more weight only after it improves multi-window metrics after fees.",
+      "applies_to": ["Learning Journal", "Research Prediction Tracker"]
+    }
+  ],
+  "future_ingestion": {
+    "format": "markdown_notes",
+    "folder": "data/knowledge",
+    "requirements": [
+      "source title",
+      "license or ownership note",
+      "short summary",
+      "actionable rules",
+      "known limitations"
+    ]
+  }
+}

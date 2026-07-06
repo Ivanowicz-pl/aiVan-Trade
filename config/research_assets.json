@@ -1,0 +1,93 @@
+{
+  "version": "v0.1.0",
+  "assets": {
+    "BTC": ["Bitcoin", "BTC"],
+    "ETH": ["Ethereum", "ETH"],
+    "SOL": ["Solana", "SOL"],
+    "BNB": ["BNB", "Binance Coin"],
+    "XRP": ["XRP", "Ripple"],
+    "ADA": ["Cardano", "ADA"],
+    "DOGE": ["Dogecoin", "DOGE"],
+    "AVAX": ["Avalanche", "AVAX"],
+    "DOT": ["Polkadot", "DOT"],
+    "TRX": ["TRON", "TRX"],
+    "LINK": ["Chainlink", "LINK"],
+    "MATIC": ["Polygon", "MATIC"],
+    "LTC": ["Litecoin", "LTC"],
+    "BCH": ["Bitcoin Cash", "BCH"],
+    "ATOM": ["Cosmos", "ATOM"],
+    "UNI": ["Uniswap", "UNI"],
+    "ETC": ["Ethereum Classic", "ETC"],
+    "XLM": ["Stellar", "XLM"],
+    "APT": ["Aptos", "APT"],
+    "ARB": ["Arbitrum", "ARB"]
+  },
+  "positive_terms": [
+    "approval",
+    "approved",
+    "adoption",
+    "partnership",
+    "upgrade",
+    "launch",
+    "inflows",
+    "listing",
+    "integration",
+    "record high"
+  ],
+  "negative_terms": [
+    "hack",
+    "exploit",
+    "lawsuit",
+    "outflows",
+    "delisting",
+    "ban",
+    "investigation",
+    "outage",
+    "liquidation",
+    "fraud"
+  ],
+  "manipulation_terms": [
+    "guaranteed",
+    "100x",
+    "buy now",
+    "moon",
+    "pump",
+    "risk-free",
+    "insider"
+  ],
+  "high_impact_negative_terms": [
+    "hack",
+    "exploit",
+    "outage",
+    "delisting",
+    "lawsuit",
+    "investigation",
+    "ban",
+    "fraud"
+  ],
+  "high_impact_positive_terms": [
+    "approval",
+    "approved",
+    "listing",
+    "upgrade",
+    "integration",
+    "partnership",
+    "inflows"
+  ],
+  "trusted_domains": {
+    "sec.gov": 0.95,
+    "coinbase.com": 0.9,
+    "blog.coinbase.com": 0.88,
+    "gdeltproject.org": 0.85,
+    "cryptopanic.com": 0.7,
+    "github.com": 0.68
+  },
+  "low_quality_domains": {
+    "medium.com": 0.45,
+    "substack.com": 0.45,
+    "x.com": 0.35,
+    "twitter.com": 0.35,
+    "t.me": 0.25,
+    "telegram.me": 0.25
+  }
+}

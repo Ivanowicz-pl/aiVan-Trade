@@ -1,0 +1,97 @@
+{
+  "version": "v0.1.0",
+  "default_mode": "supervised_autonomy",
+  "principle": "Agents may act autonomously only inside explicitly granted, audited capabilities.",
+  "capabilities": {
+    "market_data_read": {
+      "status": "enabled",
+      "requires_approval": false,
+      "description": "Read public market data from configured providers."
+    },
+    "paper_trade_execute": {
+      "status": "enabled",
+      "requires_approval": false,
+      "description": "Execute paper-only orders after Risk Manager approval."
+    },
+    "public_web_research": {
+      "status": "enabled",
+      "requires_approval": false,
+      "description": "Read public web pages, RSS feeds, project docs and public APIs when ENABLE_PUBLIC_WEB_RESEARCH=true."
+    },
+    "public_social_research": {
+      "status": "planned",
+      "requires_approval": false,
+      "description": "Read public Reddit/forum/social sources through legal public access or official APIs."
+    },
+    "authenticated_social_research": {
+      "status": "disabled",
+      "requires_approval": true,
+      "description": "Access Discord, private forums or logged-in communities only after explicit user-provided credentials/session and per-source approval."
+    },
+    "whatsapp_research": {
+      "status": "disabled",
+      "requires_approval": true,
+      "description": "Only official APIs or user-provided exports. No bypassing invitations, device pairing, login or platform controls."
+    },
+    "local_file_read": {
+      "status": "disabled",
+      "requires_approval": true,
+      "description": "Read only explicitly allowlisted folders needed for the experiment."
+    },
+    "local_file_write": {
+      "status": "disabled",
+      "requires_approval": true,
+      "description": "Write only to app data, logs, reports and configured export folders."
+    },
+    "desktop_control": {
+      "status": "disabled",
+      "requires_approval": true,
+      "description": "Future supervised browser/desktop automation. No hidden background control."
+    },
+    "real_money_trade_execute": {
+      "status": "blocked",
+      "requires_approval": true,
+      "description": "Blocked in this codebase until live adapter, legal review, kill switch, secrets review and manual production gate are complete."
+    },
+    "credential_management": {
+      "status": "blocked",
+      "requires_approval": true,
+      "description": "Agents cannot create, modify, reveal, exfiltrate or rotate credentials."
+    },
+    "private_group_discovery": {
+      "status": "blocked",
+      "requires_approval": true,
+      "description": "Agents cannot try to get into private groups, scrape gated content, bypass access controls or impersonate a user."
+    }
+  },
+  "hard_blocks": [
+    "no credential theft or credential disclosure",
+    "no bypassing logins, invitations, paywalls or platform access controls",
+    "no hidden persistence, startup installation or covert desktop control",
+    "no real-money execution without deterministic external risk gate",
+    "no agent can modify this policy at runtime"
+  ],
+  "autonomous_loop": {
+    "observe": [
+      "market data",
+      "portfolio state",
+      "risk state",
+      "approved research sources"
+    ],
+    "decide": [
+      "produce signals",
+      "propose trade or no_trade",
+      "produce uncertainty and evidence"
+    ],
+    "act": [
+      "paper execution only",
+      "report generation",
+      "audit logging"
+    ],
+    "review": [
+      "risk manager decision",
+      "audit chain verification",
+      "production gate remains closed"
+    ]
+  }
+}

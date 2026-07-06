@@ -1,0 +1,44 @@
+{
+  "policy": {
+    "purpose": "Evaluate public trader signals as paper-only research hypotheses.",
+    "paper_only": true,
+    "rules": [
+      "Public trader signals cannot directly execute trades.",
+      "Scores must be measured from detected_at, not only from published_at.",
+      "Private groups, gated communities and credentialed sources are disabled.",
+      "Small samples must be penalized before any signal can influence strategy research."
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "manual_public_signals",
+      "name": "Manual public trader signal import",
+      "type": "manual_json",
+      "status": "manual",
+      "public_access": true,
+      "requires_api_key": false,
+      "trust_score": 0.0,
+      "notes": "Paper-only import path for public posts copied with URL and timestamp."
+    },
+    {
+      "source_id": "tradingview_public_ideas",
+      "name": "TradingView public ideas",
+      "type": "public_web",
+      "status": "planned",
+      "public_access": true,
+      "requires_api_key": false,
+      "trust_score": 0.0,
+      "notes": "Planned read-only source. Must respect platform terms and rate limits."
+    },
+    {
+      "source_id": "public_reddit_crypto",
+      "name": "Public Reddit crypto communities",
+      "type": "public_social",
+      "status": "planned",
+      "public_access": true,
+      "requires_api_key": true,
+      "trust_score": 0.0,
+      "notes": "Use official API or legal public access only. No private communities."
+    }
+  ]
+}

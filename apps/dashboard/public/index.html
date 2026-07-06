@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>aiVan Trade | Autonomiczne Laboratorium Paper Tradingu</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-label="aiVan Trade">
+            <svg class="logo-symbol" viewBox="0 0 48 48" role="img" aria-hidden="true">
+              <path d="M24 4 42 14.5v19L24 44 6 33.5v-19L24 4Z" />
+              <path d="M15 31 24 13l9 18M18.5 25h11" />
+            </svg>
+            <div>
+              <strong>aiVan Trade</strong>
+              <span>laboratorium paper tradingu</span>
+            </div>
+          </div>
+          <p class="eyebrow">AI Capital Arena</p>
+          <h1>Autonomiczne Laboratorium Paper Tradingu</h1>
+          <p class="subhead">
+            Polskie centrum badawcze paper-first dla autonomicznych agentów, deterministycznego
+            Risk Managera, audytu i oceny przewagi strategii.
+          </p>
+        </div>
+        <div class="topbar-meta" aria-label="System status">
+          <span class="badge neutral">MVP / wczesna alfa</span>
+          <span id="mode-badge" class="badge paper">TRYB PAPER</span>
+          <span class="badge danger">LIVE TRADING WYŁĄCZONY</span>
+          <span id="system-status" class="badge neutral">Ładowanie</span>
+        </div>
+      </header>
+
+      <section class="command-center" aria-label="Centrum dowodzenia">
+        <div class="signal-background" aria-hidden="true"></div>
+        <div class="command-copy">
+          <div class="section-label">Centrum dowodzenia</div>
+          <h2>Najpierw mierzymy edge, dopiero potem skalujemy.</h2>
+          <p>
+            To laboratorium uruchamia wyłącznie przepływy paper i shadow. Egzekucja live pozostaje
+            zablokowana, dopóki jakość danych, odporność strategii i kontrola ryzyka nie zostaną
+            rzetelnie zweryfikowane.
+          </p>
+          <dl class="status-strip">
+            <div>
+              <dt>Ostatni cykl</dt>
+              <dd id="last-cycle">Brak cykli</dd>
+            </div>
+            <div>
+              <dt>Dostawca danych</dt>
+              <dd id="data-provider">-</dd>
+            </div>
+            <div>
+              <dt>Audit</dt>
+              <dd id="audit-state">-</dd>
+            </div>
+            <div>
+              <dt>Runner</dt>
+              <dd id="runner-state">-</dd>
+            </div>
+            <div>
+              <dt>Następny cykl</dt>
+              <dd id="next-cycle">-</dd>
+            </div>
+          </dl>
+          <div class="intelligence-strip" aria-label="Status laboratorium">
+            <span><i></i> Agenci analizują sygnały</span>
+            <span><i></i> Risk Manager blokuje live</span>
+            <span><i></i> Edge pod obserwacją</span>
+          </div>
+        </div>
+        <div class="command-actions">
+          <button id="run-one" class="primary">Uruchom cykl paper</button>
+          <button id="run-ten">Uruchom 10 cykli</button>
+          <button id="shadow">Test shadow</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="KPI portfela">
+        <article class="kpi-card">
+          <span>Wartość portfela</span>
+          <strong id="portfolio-value">-</strong>
+          <small id="paper-balance">Gotówka paper -</small>
+        </article>
+        <article class="kpi-card">
+          <span>Dzienny PnL</span>
+          <strong id="daily-pnl">-</strong>
+          <small>Proxy bieżącej sesji</small>
+        </article>
+        <article class="kpi-card">
+          <span>Całkowity PnL</span>
+          <strong id="total-pnl">-</strong>
+          <small id="fees-paid">Opłaty -</small>
+        </article>
+        <article class="kpi-card">
+          <span>Win rate</span>
+          <strong id="win-rate">-</strong>
+          <small id="trade-count">0 transakcji</small>
+        </article>
+        <article class="kpi-card">
+          <span>Maks. drawdown</span>
+          <strong id="drawdown">-</strong>
+          <small>Portfel paper</small>
+        </article>
+        <article class="kpi-card">
+          <span>Status ryzyka</span>
+          <strong id="risk-status">Chroniony</strong>
+          <small id="risk-detail">Deterministyczne kontrole aktywne</small>
+        </article>
+        <article class="kpi-card decision-kpi">
+          <span>Ostatnia decyzja</span>
+          <strong id="last-action">BRAK DANYCH</strong>
+          <small id="last-confidence">Pewność -</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="panel span-8">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Wyniki</p>
+              <h2>Equity i PnL</h2>
+            </div>
+            <span id="chart-status" class="badge neutral">Oczekiwanie na dane</span>
+          </div>
+          <div class="chart-grid">
+            <div>
+              <div class="chart-title">Krzywa kapitału</div>
+              <div id="equity-chart" class="chart"></div>
+            </div>
+            <div>
+              <div class="chart-title">PnL w czasie</div>
+              <div id="pnl-chart" class="chart"></div>
+            </div>
+            <div>
+              <div class="chart-title">Drawdown</div>
+              <div id="drawdown-chart" class="chart"></div>
+            </div>
+            <div>
+              <div class="chart-title">Cena aktywa z decyzjami</div>
+              <div id="asset-chart" class="chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel span-4 risk-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Risk Guard</p>
+              <h2>Risk Manager</h2>
+            </div>
+            <span id="risk-badge" class="badge ok">Aktywny</span>
+          </div>
+          <div id="risk-profile" class="risk-stack"></div>
+          <div class="divider"></div>
+          <h3>Ostatnie odrzucone decyzje</h3>
+          <div id="risk-rejections" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-8">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Benchmarki</p>
+              <h2>Porównanie przewagi</h2>
+            </div>
+            <span id="benchmark-status" class="badge neutral">Tylko paper</span>
+          </div>
+          <div id="benchmarks" class="benchmark-grid"></div>
+        </section>
+
+        <section class="panel span-4">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Ostatni sygnał</p>
+              <h2>Podsumowanie decyzji</h2>
+            </div>
+            <span id="cycle-status" class="badge neutral">Bezczynny</span>
+          </div>
+          <div id="latest-decision" class="decision"></div>
+        </section>
+
+        <section class="panel span-12">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Agenci</p>
+              <h2>Przegląd agentów</h2>
+            </div>
+            <span id="agent-status" class="badge neutral">7 agentów</span>
+          </div>
+          <div id="agents" class="agent-grid"></div>
+        </section>
+
+        <section class="panel span-8">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Egzekucja</p>
+              <h2>Log decyzji i transakcji</h2>
+            </div>
+            <div id="history-filters" class="filters" aria-label="Filtry decyzji">
+              <button class="filter active" data-filter="all">Wszystkie</button>
+              <button class="filter" data-filter="buy">Kupno</button>
+              <button class="filter" data-filter="sell">Sprzedaż</button>
+              <button class="filter" data-filter="no_trade">Hold</button>
+              <button class="filter" data-filter="rejected">Odrzucone</button>
+              <button class="filter" data-filter="errors">Błędy</button>
+            </div>
+          </div>
+          <div id="history" class="decision-table"></div>
+        </section>
+
+        <section class="panel span-4">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Pozycje</p>
+              <h2>Księga paper</h2>
+            </div>
+          </div>
+          <div id="positions" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-6">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Uczenie</p>
+              <h2>Learning Journal</h2>
+            </div>
+            <span id="learning-status" class="badge neutral">Doradczy</span>
+          </div>
+          <div id="learning-journal" class="accordion-list"></div>
+        </section>
+
+        <section class="panel span-6">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Research</p>
+              <h2>Panel publicznego researchu</h2>
+            </div>
+            <span id="research-status" class="badge neutral">Wyłączony</span>
+          </div>
+          <p class="disclaimer">
+            Research korzysta wyłącznie z publicznych i legalnych źródeł. Nie scrapuje prywatnych grup
+            i nie omija ograniczeń dostępu.
+          </p>
+          <div id="research-feed" class="research-feed"></div>
+        </section>
+
+        <section class="panel span-6">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Trader Intel</p>
+              <h2>Ocena publicznych traderow</h2>
+            </div>
+            <span id="trader-intel-status" class="badge neutral">Paper-only</span>
+          </div>
+          <p class="disclaimer">
+            Publiczne sygnaly traderow sa mierzone od momentu wykrycia przez nasz system.
+            Nie moga bezposrednio uruchamiac transakcji.
+          </p>
+          <div id="trader-intel" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-5">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Walidacja</p>
+              <h2>Predykcja researchu</h2>
+            </div>
+            <span id="prediction-status" class="badge neutral">Śledzenie</span>
+          </div>
+          <dl id="research-prediction" class="kv"></dl>
+        </section>
+
+        <section class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Dane</p>
+              <h2>Jakość danych rynkowych</h2>
+            </div>
+            <span id="data-quality-status" class="badge neutral">Oczekiwanie</span>
+          </div>
+          <div id="data-quality" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Edge Lab</p>
+              <h2>Kandydaci i stracone okazje</h2>
+            </div>
+            <span id="opportunity-status" class="badge neutral">Zbieranie</span>
+          </div>
+          <div id="opportunities" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-5">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Operacje</p>
+              <h2>Alerty systemowe</h2>
+            </div>
+            <span id="alerts-status" class="badge neutral">Brak alertów</span>
+          </div>
+          <div id="alerts" class="compact-list"></div>
+        </section>
+
+        <section class="panel span-7">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Roadmapa</p>
+              <h2>Gotowość produkcyjna</h2>
+            </div>
+            <span class="badge danger">Adapter live wyłączony</span>
+          </div>
+          <div id="readiness" class="readiness-grid"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
