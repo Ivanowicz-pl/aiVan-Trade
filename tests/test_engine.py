@@ -67,6 +67,38 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(result["data_quality"]["status"], "blocked")
             self.assertTrue(engine.audit.verify_chain())
 
+    def test_engine_normalizes_real_provider_momentum_to_previous_cycle(self):
+        class DailyOpenProvider:
+            def __init__(self):
+                self.prices = [100.0, 101.0]
+                self.index = 0
+
+            def get_snapshots(self):
+                price = self.prices[self.index]
+                self.index += 1
+                return [
+                    MarketSnapshot(
+                        "BTC",
+                        price,
+                        90.0,
+                        1.0,
+                        1.0,
+                        100.0,
+                        source="fake:daily-open",
+                        is_real_data=True,
+                    )
+                ]
+
+        with tempfile.TemporaryDirectory() as temp:
+            engine = ArenaEngine(audit_path=Path(temp) / "audit.jsonl", market_data_provider="simulated")
+            engine.market_data = DailyOpenProvider()
+            first = engine.run_cycle(mode="paper")
+            second = engine.run_cycle(mode="paper")
+            self.assertEqual(first["snapshots"][0]["previous_price_pln"], 100.0)
+            self.assertEqual(first["snapshots"][0]["momentum_bps"], 0.0)
+            self.assertEqual(second["snapshots"][0]["previous_price_pln"], 100.0)
+            self.assertAlmostEqual(second["snapshots"][0]["momentum_bps"], 100.0)
+
     def test_state_marks_stale_runner_status(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             state_path = Path(temp) / "state.db"

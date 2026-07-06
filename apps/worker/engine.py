@@ -110,6 +110,7 @@ class ArenaEngine:
         if self.cycles and self.cycles[-1].get("benchmark_state"):
             self.benchmarks = BenchmarkTracker.from_state(self.cycles[-1]["benchmark_state"])
         self.latest_prices: dict[str, float] = {}
+        self.price_history: dict[str, list[float]] = self._restore_price_history(self.cycles)
         self.alerts: list[dict[str, Any]] = []
 
     def _build_research_agent(self) -> ResearchAgent:
@@ -185,6 +186,8 @@ class ArenaEngine:
             snapshots = self.market_data.get_snapshots()
         except Exception as exc:
             return self._finish_market_data_error_cycle(cycle, str(exc))
+        raw_snapshots = [snapshot.to_dict() for snapshot in snapshots]
+        snapshots = self._normalize_snapshot_momentum(snapshots)
         data_quality_report = self.data_quality.check(snapshots)
         self.audit.append("data_quality_report", data_quality_report.to_dict(), cycle.cycle_id)
         if data_quality_report.status != "ok":
@@ -208,6 +211,7 @@ class ArenaEngine:
             "market_snapshots",
             {
                 "snapshots": [s.to_dict() for s in snapshots],
+                "raw_snapshots": raw_snapshots,
                 "excluded_assets": data_quality_report.blocked_assets,
                 "raw_count": len(original_snapshots),
             },
@@ -537,6 +541,27 @@ class ArenaEngine:
 
     def run_many(self, count: int, mode: str = "paper") -> list[dict[str, Any]]:
         return [self.run_cycle(mode=mode) for _ in range(count)]
+
+    def _restore_price_history(self, cycles: list[dict[str, Any]]) -> dict[str, list[float]]:
+        history: dict[str, list[float]] = {}
+        for cycle in cycles[-16:]:
+            for snapshot in cycle.get("snapshots", []):
+                asset = snapshot.get("asset")
+                price = snapshot.get("price_pln")
+                if not asset or price is None:
+                    continue
+                history.setdefault(asset, []).append(float(price))
+                history[asset] = history[asset][-16:]
+        return history
+
+    def _normalize_snapshot_momentum(self, snapshots: list[MarketSnapshot]) -> list[MarketSnapshot]:
+        for snapshot in snapshots:
+            history = self.price_history.get(snapshot.asset, [])
+            snapshot.previous_price_pln = history[-1] if history else snapshot.price_pln
+        for snapshot in snapshots:
+            self.price_history.setdefault(snapshot.asset, []).append(snapshot.price_pln)
+            self.price_history[snapshot.asset] = self.price_history[snapshot.asset][-16:]
+        return snapshots
 
     def _runner_status(self) -> dict[str, Any] | None:
         if not self.state_store:
